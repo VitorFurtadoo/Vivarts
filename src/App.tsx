@@ -23,27 +23,28 @@ export default function App() {
   const [availabilityFilter, setAvailabilityFilter] = useState<'todos' | 'encomenda' | 'pronta_entrega'>('todos');
   
   // Custom Catalogue states
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
 
   // Load custom catalogue from local storage or fallback to default
   useEffect(() => {
-    const savedProducts = localStorage.getItem('vivarts-products');
-    if (savedProducts) {
-      try {
+    try {
+      const savedProducts = localStorage.getItem('vivarts-products');
+      if (savedProducts) {
         setProducts(JSON.parse(savedProducts));
-      } catch (err) {
-        console.error('Falha ao carregar catálogo personalizado. Usando padrão:', err);
-        setProducts(PRODUCTS);
       }
-    } else {
-      setProducts(PRODUCTS);
+    } catch (err) {
+      console.error('Falha ao acessar localStorage. Usando catálogo padrão:', err);
     }
   }, []);
 
   const handleSaveProducts = (newProducts: Product[]) => {
     setProducts(newProducts);
-    localStorage.setItem('vivarts-products', JSON.stringify(newProducts));
+    try {
+      localStorage.setItem('vivarts-products', JSON.stringify(newProducts));
+    } catch (err) {
+      console.error('Falha ao salvar no localStorage:', err);
+    }
   };
 
   // Smooth scrolling utility

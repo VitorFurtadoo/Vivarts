@@ -22,7 +22,12 @@ interface AdminDashboardProps {
 export default function AdminDashboard({ products, onSaveProducts, onClose }: AdminDashboardProps) {
   // Authentication states
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
-    return sessionStorage.getItem('vivarts-admin-auth') === 'true';
+    try {
+      return sessionStorage.getItem('vivarts-admin-auth') === 'true';
+    } catch (err) {
+      console.error('Falha ao ler sessionStorage:', err);
+      return false;
+    }
   });
   const [username, setUsername] = useState<string>('');
   const [password, setPassword] = useState<string>('');
@@ -51,7 +56,11 @@ export default function AdminDashboard({ products, onSaveProducts, onClose }: Ad
     e.preventDefault();
     if (username.trim() === 'admin' && password === 'admin123') {
       setIsLoggedIn(true);
-      sessionStorage.setItem('vivarts-admin-auth', 'true');
+      try {
+        sessionStorage.setItem('vivarts-admin-auth', 'true');
+      } catch (err) {
+        console.error('Falha ao gravar sessionStorage:', err);
+      }
       setLoginError('');
     } else {
       setLoginError('Credenciais incorretas. Use admin e admin123 para testar.');
@@ -60,7 +69,11 @@ export default function AdminDashboard({ products, onSaveProducts, onClose }: Ad
 
   const handleLogout = () => {
     setIsLoggedIn(false);
-    sessionStorage.removeItem('vivarts-admin-auth');
+    try {
+      sessionStorage.removeItem('vivarts-admin-auth');
+    } catch (err) {
+      console.error('Falha ao remover sessionStorage:', err);
+    }
   };
 
   // Convert files to base64
