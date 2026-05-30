@@ -1,0 +1,6 @@
+{
+  "name": "Vivart's Ateliê",
+  "description": "Espaço de artesanato de luxo focado em enxovais personalizados de bebê, ninhos acolhedores, necessaires refinadas, jogos de mesa posta exclusivos e panos de prato com acabamento impecável.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

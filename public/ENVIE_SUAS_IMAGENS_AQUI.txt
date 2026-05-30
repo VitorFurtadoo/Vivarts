@@ -1,0 +1,20 @@
+=============================================================================
+COMO ENVIAR SUAS IMAGENS PARA APARECEREM NO SITE (VIVART'S ATELIÊ)
+=============================================================================
+
+Para que suas imagens como "ninho_rosa.png" apareçam no site, elas precisam estar nesta pasta "public".
+
+Siga os passos abaixo para fazer o upload usando o Editor do AI Studio:
+
+1. No menu lateral esquerdo (Explorador de Arquivos), localize a pasta chamada "public".
+2. Clique com o botão direito ou nos três pontinhos ao lado do nome da pasta "public".
+3. Selecione a opção "Upload Files" (ou "Enviar Arquivos").
+4. Selecione o arquivo de imagem do seu computador e mude o nome dele para "ninho_rosa.png" para que corresponda perfeitamente ao que está configurado em "src/data.ts".
+
+Dica: Você também pode simplesmente arrastar o arquivo de imagem do seu computador e soltar diretamente dentro da pasta "public" no menu lateral esquerdo.
+
+=============================================================================
+Se você quiser adicionar novas imagens para outros produtos:
+1. Coloque a imagem aqui na pasta "public" (ex: "necessaire_azul.png").
+2. No arquivo "src/data.ts", altere a propriedade "image" do produto correspondente para o caminho relativo (ex: "/necessaire_azul.png").
+=============================================================================
